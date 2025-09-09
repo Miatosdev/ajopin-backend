@@ -2,6 +2,19 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\MemberController;
+use App\Http\Controllers\SavingController;
+
+Route::middleware('auth:sanctum')->group(function () {
+    // Admin actions
+    Route::post('savings/plans', [SavingController::class, 'createPlan'])->middleware('role:cooperative_admin');
+
+    // Member actions
+    Route::post('savings/{planId}/subscribe', [SavingController::class, 'subscribe'])->middleware('role:member|cooperative_admin');
+    Route::post('savings/{savingId}/pause', [SavingController::class, 'pause'])->middleware('role:member|cooperative_admin');
+
+    // View
+    Route::get('savings', [SavingController::class, 'listSavings']);
+});
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('members/invite', [MemberController::class, 'sendInvite'])->middleware('role:cooperative_admin');
