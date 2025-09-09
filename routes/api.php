@@ -20,3 +20,6 @@ Route::prefix('v1')->group(function () {
         Route::post('auth/logout', [AuthController::class, 'logout']);
     });
 });
+Route::middleware(['auth:sanctum', 'role:cooperative_admin'])->group(function () {
+    Route::post('contributions', [ContributionController::class, 'setContribution']);
+});
